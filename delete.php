@@ -1,6 +1,9 @@
 <?php
 require "koneksi.php";
-$nim = $_GET["nim"];
-$result = mysqli_query($conn,"DELETE FROM mahasiswa WHERE nim=$nim");
+$id = $_GET["id"];
+$query = "DELETE FROM mahasiswa WHERE id = ?";
+$stmt = $conn->prepare($query);
+$stmt->bind_param("i", $id);
+$stmt->execute();
 header("location: index.php");
 ?>
